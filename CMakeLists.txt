@@ -41,6 +41,25 @@ install(
         RUNTIME DESTINATION bin
 )
 
+# Instala o ícone
+install(
+        FILES resources/whatsapp.png
+        DESTINATION share/whatsapp-linux/icons
+)
+
+# Instala o atalho do aplicativo
+install(
+        FILES packaging/whatsapp-linux.desktop
+        DESTINATION share/applications
+)
+
+# Instala o ícone no tema padrão do Linux
+install(
+        FILES resources/whatsapp.png
+        DESTINATION share/icons/hicolor/256x256/apps
+        RENAME whatsapp.png
+)
+
 # Configuração do pacote Debian
 set(CPACK_GENERATOR "DEB")
 

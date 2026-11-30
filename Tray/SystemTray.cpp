@@ -5,9 +5,9 @@
 SystemTray::SystemTray(
     std::function<void()> onShow,
     std::function<void()> onQuit
-) :
-    onShowCallback(std::move(onShow)),
-    onQuitCallback(std::move(onQuit)) {}
+) : onShowCallback(std::move(onShow)),
+    onQuitCallback(std::move(onQuit)) {
+}
 
 SystemTray::~SystemTray() {
     if (indicator) {
@@ -27,8 +27,8 @@ void SystemTray::initialize() {
         return;
     }
 
-    gchar* iconPath = g_build_filename(
-        g_get_user_data_dir(),
+    gchar *iconPath = g_build_filename(
+        "/usr/share",
         "whatsapp-linux",
         "icons",
         nullptr
@@ -48,10 +48,10 @@ void SystemTray::initialize() {
 }
 
 void SystemTray::createMenu() {
-    GtkWidget* menu = gtk_menu_new();
+    GtkWidget *menu = gtk_menu_new();
 
     // Opção: Abrir WhatsApp
-    GtkWidget* openItem = gtk_menu_item_new_with_label("Abrir WhatsApp");
+    GtkWidget *openItem = gtk_menu_item_new_with_label("Abrir WhatsApp");
 
     g_signal_connect(
         openItem,
@@ -72,7 +72,7 @@ void SystemTray::createMenu() {
     );
 
     // Separador
-    GtkWidget* separator = gtk_separator_menu_item_new();
+    GtkWidget *separator = gtk_separator_menu_item_new();
 
     gtk_menu_shell_append(
         GTK_MENU_SHELL(menu),
@@ -80,7 +80,7 @@ void SystemTray::createMenu() {
     );
 
     // Opção: Sair
-    GtkWidget* quitItem = gtk_menu_item_new_with_label("Sair");
+    GtkWidget *quitItem = gtk_menu_item_new_with_label("Sair");
 
     g_signal_connect(
         quitItem,
