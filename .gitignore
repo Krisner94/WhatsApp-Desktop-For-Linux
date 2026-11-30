@@ -1,74 +1,98 @@
-# =============================================================================
-# WhatsApp Desktop for Linux - .gitignore
-# =============================================================================
 
-# --- Build system (CMake / Ninja / CLion) ---
-cmake-build-debug/
+# ==========================================
+# Build directories
+# ==========================================
+
 build/
-build-*/
-CMakeCache.txt
+cmake-build-*/
+cmake-build-debug/
+cmake-build-release/
+out/
+
+# CMake generated files
 CMakeFiles/
-CMakeLists.txt.user
-Makefile
-compile_commands.json
+CMakeCache.txt
 cmake_install.cmake
-CPackConfig.cmake
-CPackSourceConfig.cmake
-_install/
-_install_*/
-*.ninja
+CTestTestfile.cmake
+Makefile
+build.ninja
 .ninja_deps
 .ninja_log
-Testing/
+compile_commands.json
+install_manifest.txt
 
-# CMake presets / user presets (máquinas locais)
-CMakeUserPresets.json
+# ==========================================
+# Compiled binaries and libraries
+# ==========================================
 
-# --- IDEs e editores ---
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.so.*
+*.dll
+*.dylib
+*.exe
+*.out
+
+# Executables and generated packages
+whatsapp
+*.deb
+*.rpm
+*.tar.gz
+
+# ==========================================
+# IDE - CLion / JetBrains
+# ==========================================
+
 .idea/
 *.iml
-*.ipr
-*.iws
-.vscode/
-*.code-workspace
-.history/
 
-# --- Sistema operacional ---
+# ==========================================
+# VS Code
+# ==========================================
+
+.vscode/
+
+# ==========================================
+# Operating system
+# ==========================================
+
 .DS_Store
 Thumbs.db
+.directory
+
+# ==========================================
+# Logs and temporary files
+# ==========================================
+
+*.log
+*.tmp
+*.bak
 *.swp
 *.swo
 *~
 
-# --- Dependência embarcada (webview) ---
-# É um repositório Git próprio. Não compacte seu conteúdo aqui.
-# Use como git submodule ou baixe via CMake FetchContent.
-third_party/webview/
+# ==========================================
+# Debugging
+# ==========================================
 
-# --- Dados locais de runtime (não versionar) ---
-cache/
-config/
-website-data/
-*.log
-logs/
+core
+core.*
 
-# --- Binários e artefatos compilados ---
-*.o
-*.a
-*.so
-*.so.*
-*.dylib
-*.dll
-*.exe
-*.app
-whatsapp
+# ==========================================
+# Local configuration and secrets
+# ==========================================
 
-# --- Empacotamento / dist ---
-dist/
-release/
-*.deb
-*.rpm
-*.AppImage
-*.tar.gz
-*.tar.xz
-*.zip
+.env
+.env.*
+!.env.example
+
+# ==========================================
+# CPack / packaging
+# ==========================================
+
+_CPack_Packages/
+CPackConfig.cmake
+CPackSourceConfig.cmake
